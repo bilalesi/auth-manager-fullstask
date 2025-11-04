@@ -1,4 +1,4 @@
-.PHONY: help install dev dev-docker dev-local stop clean up down logs shell db-migrate db-upgrade db-downgrade db-revision db-current db-history lint format check build bake deploy 
+.PHONY: help install dev dev-docker dev-local stop clean up down logs shell db-migrate db-upgrade db-downgrade db-revision db-current db-history lint format check build bake push-ghcr
 
 # Default target
 .DEFAULT_GOAL := help
@@ -216,12 +216,12 @@ version: ## Show project version
 
 build: ## Build Docker image for the service
 	@echo "$(BLUE)Building Docker images...$(NC)"
-	$(DOCKER_COMPOSE) --profile "*" --progress=plain build $(SERVICE_NAME) --no-cache
+	$(DOCKER_COMPOSE) --profile "*" --progress=plain build $(APP_NAME)
 
 bake: ## Build Docker image using bake
 	docker buildx bake --print
 	docker buildx bake --progress=plain 
 
-deploy: ## Publish the Docker image to DockerHub
+push-ghcr: ## Publish the Docker image to DockerHub
 	$(MAKE) build
-	$(DOCKER_COMPOSE) --profile "nightfall" push $(SERVICE_NAME)
+	$(DOCKER_COMPOSE) --profile "nightfall" push $(APP_NAME)

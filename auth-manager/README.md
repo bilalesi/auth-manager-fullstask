@@ -398,7 +398,6 @@ make db-revision MESSAGE="description"
 ## Health Checks
 
 - **Liveness**: `GET /health` - Returns service status
-- **Readiness**: `GET /health/ready` - Checks database connectivity
 - **Version**: `GET /version` - Checks app tools versions
 
 Copyright © 2025 Open Brain Institute

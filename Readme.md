@@ -23,8 +23,8 @@ An authentication and token management system with fastapi backend and next.js f
 ## Prerequisites
 
 - Docker & Docker Compose
-- Node.js 18+ and pnpm
-- Python 3.12+ (optional, for local backend dev)
+- Node.js 22+ and pnpm (please see frontend/README.md for frontend setup)
+- Python 3.12+ (please see auth-manager/README.md for backend setup)
 
 ## Available Commands
 

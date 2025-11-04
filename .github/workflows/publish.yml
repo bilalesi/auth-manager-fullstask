@@ -33,4 +33,4 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v2
 
       - name: Build and publish the Docker image to AWS ECR
-        run: make deploy
+        run: make push-ghcr
