@@ -5,7 +5,6 @@ from pydantic import UUID4
 
 from app.core.guards import guard_auth_error
 from app.core.logging import get_logger
-from app.core.security import ValidatedTokenDep
 from app.dependencies import KeycloakDep, TokenVaultServiceDep
 from app.models.api import Ok
 from app.models.response import AccessTokenResult, ValidationErrorResponse
@@ -24,7 +23,6 @@ router = APIRouter()
     responses={422: {"model": ValidationErrorResponse}},
 )
 async def get_access_token(
-    _: ValidatedTokenDep,
     keycloak: KeycloakDep,
     vault: TokenVaultServiceDep,
     id: UUID4 = Query(..., description="Persistent token id (uuid)"),
