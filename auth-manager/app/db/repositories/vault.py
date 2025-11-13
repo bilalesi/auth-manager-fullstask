@@ -126,6 +126,7 @@ class VaultRepository:
         query = select(AuthVault).where(AuthVault.session_state_id == session_state_id)
         if token_type:
             query = query.where(AuthVault.token_type == token_type)
+        query = query.order_by(AuthVault.created_at.desc()).limit(1)
 
         result = await self.session.execute(query)
         entry = result.scalar_one()
@@ -142,6 +143,7 @@ class VaultRepository:
         query = select(AuthVault).where(AuthVault.session_state_id == session_state_id)
         if token_type:
             query = query.where(AuthVault.token_type == token_type)
+        query = query.order_by(AuthVault.created_at.desc()).limit(1)
 
         result = await self.session.execute(query)
         entry = result.scalar_one_or_none()
