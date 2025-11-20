@@ -10,7 +10,7 @@ from app.core.security import ValidatedTokenDep
 from app.dependencies import KeycloakDep, TokenVaultServiceDep
 from app.models.api import Ok
 from app.models.request import RefreshTokenPayload
-from app.models.response import RefreshTokenIdResult, ValidationErrorResponse
+from app.models.response import RefreshTokenIdResult, ValidationErrorResult
 
 logger = get_logger(__name__)
 
@@ -23,7 +23,7 @@ router = APIRouter()
     status_code=status.HTTP_200_OK,
     summary="Generate new refresh token id",
     description="Refreshes the user's refresh token and returns a new persistent token id.",
-    responses={422: {"model": ValidationErrorResponse}},
+    responses={422: {"model": ValidationErrorResult}},
 )
 async def store_refresh_token(
     validated_token: ValidatedTokenDep,

@@ -14,8 +14,8 @@ from app.models.response import (
     AccessTokenResult,
     OfflineConsentResult,
     OfflineTokenResult,
-    TokenValidationResponse,
-    VersionResponse,
+    TokenValidationResult,
+    VersionResult,
 )
 
 __all__ = [
@@ -25,10 +25,10 @@ __all__ = [
     "AccessTokenResult",
     "OfflineTokenResult",
     "OfflineConsentResult",
-    "TokenValidationResponse",
+    "TokenValidationResult",
     "OkResponse",
     "VaultEntry",
     "KeycloakTokenResponse",
     "TokenIntrospection",
-    "VersionResponse",
+    "VersionResult",
 ]

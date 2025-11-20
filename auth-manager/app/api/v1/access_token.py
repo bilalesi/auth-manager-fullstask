@@ -8,7 +8,7 @@ from app.core.logging import get_logger
 from app.core.security import ValidatedTokenDep
 from app.dependencies import KeycloakDep, TokenVaultServiceDep
 from app.models.api import Ok
-from app.models.response import AccessTokenResult, ValidationErrorResponse
+from app.models.response import AccessTokenResult, ValidationErrorResult
 
 logger = get_logger(__name__)
 
@@ -21,7 +21,7 @@ router = APIRouter()
     status_code=status.HTTP_200_OK,
     summary="Get fresh access token",
     description="Retrieves a fresh access token using a stored refresh/offline token.",
-    responses={422: {"model": ValidationErrorResponse}},
+    responses={422: {"model": ValidationErrorResult}},
 )
 async def get_access_token(
     _: ValidatedTokenDep,

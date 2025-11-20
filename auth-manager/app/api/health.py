@@ -9,7 +9,7 @@ from app.config import get_settings
 from app.core.logging import get_logger
 from app.dependencies import KeycloakDep, SessionDep
 from app.models.api import Ok
-from app.models.response import VersionResponse
+from app.models.response import VersionResult
 
 logger = get_logger(__name__)
 
@@ -27,13 +27,13 @@ async def health_check() -> str:
 @router.get(
     "/version",
 )
-async def version(db: SessionDep, kc: KeycloakDep) -> Ok[VersionResponse]:
+async def version(db: SessionDep, kc: KeycloakDep) -> Ok[VersionResult]:
     """Version endpoint providing basic service information."""
     result = await db.execute(text("SELECT version();"))
     database_version = result.scalar_one()
 
     return Ok(
-        data=VersionResponse(
+        data=VersionResult(
             app_name=config.app_name,
             app_version=config.app_version,
             database_version=database_version,

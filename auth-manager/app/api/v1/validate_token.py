@@ -8,7 +8,7 @@ from app.core.logging import get_logger
 from app.core.security import BearerToken
 from app.dependencies import KeycloakDep
 from app.models.api import Ok
-from app.models.response import TokenValidationResponse, ValidationErrorResponse
+from app.models.response import TokenValidationResult, ValidationErrorResult
 
 logger = get_logger(__name__)
 
@@ -17,16 +17,16 @@ router = APIRouter()
 
 @router.get(
     "/validate-token",
-    response_model=Ok[TokenValidationResponse],
+    response_model=Ok[TokenValidationResult],
     status_code=status.HTTP_200_OK,
     summary="Validate access token",
     description="Validates an access token by introspecting it with Keycloak.",
-    responses={422: {"model": ValidationErrorResponse}},
+    responses={422: {"model": ValidationErrorResult}},
 )
 async def validate_token(
     token: BearerToken,
     keycloak: KeycloakDep,
-) -> Ok[TokenValidationResponse]:
+) -> Ok[TokenValidationResult]:
     """Validate an access token via Keycloak introspection."""
 
     introspection_result = await keycloak.introspect_token(token)
@@ -38,4 +38,4 @@ async def validate_token(
     ):
         pass
 
-    return Ok(data=TokenValidationResponse(valid=True))
+    return Ok(data=TokenValidationResult(valid=True))

@@ -14,8 +14,8 @@ from app.dependencies import KeycloakDep, TokenVaultServiceDep
 from app.models.api import Ok
 from app.models.response import (
     OfflineTokenResult,
-    OfflineTokenRevocationResponse,
-    ValidationErrorResponse,
+    OfflineTokenRevocationResult,
+    ValidationErrorResult,
 )
 
 logger = get_logger(__name__)
@@ -102,18 +102,18 @@ async def make_offline_token(
 
 @router.delete(
     "/offline-token-id",
-    response_model=Ok[OfflineTokenRevocationResponse],
+    response_model=Ok[OfflineTokenRevocationResult],
     status_code=status.HTTP_200_OK,
     summary="Revoke offline token",
     description="Revokes an offline token, deletes it from the vault, and optionally revokes the Keycloak session if no other tokens share it.",
-    responses={422: {"model": ValidationErrorResponse}},
+    responses={422: {"model": ValidationErrorResult}},
 )
 async def revoke_offline_token(
     keycloak: KeycloakDep,
     vault: TokenVaultServiceDep,
     _: ValidatedTokenDep,
     id: UUID = Query(..., description="Persistent token ID (uuid) to revoke"),
-) -> Ok[OfflineTokenRevocationResponse]:
+) -> Ok[OfflineTokenRevocationResult]:
     """Revoke an offline token and delete it from the vault.
 
     Args:
@@ -167,7 +167,7 @@ async def revoke_offline_token(
             session_revoked = True
 
     return Ok(
-        data=OfflineTokenRevocationResponse(
+        data=OfflineTokenRevocationResult(
             message="Offline token revoked successfully",
             persistent_token_id=entry.id,
             token_deleted=deleted,

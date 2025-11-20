@@ -15,7 +15,7 @@ from app.core.security import ValidatedTokenDep
 from app.db.models import TokenType
 from app.dependencies import AckStateDep, KeycloakDep, TokenVaultServiceDep
 from app.models.api import Ok
-from app.models.response import OfflineConsentResult, OfflineTokenResult, ValidationErrorResponse
+from app.models.response import OfflineConsentResult, OfflineTokenResult, ValidationErrorResult
 
 logger = get_logger(__name__)
 
@@ -29,7 +29,7 @@ config = get_settings()
     status_code=status.HTTP_200_OK,
     summary="Offline token OAuth callback",
     description="Handles the OAuth callback after user consent, exchanges authorization code for tokens, and stores the offline token.",
-    responses={422: {"model": ValidationErrorResponse}},
+    responses={422: {"model": ValidationErrorResult}},
 )
 async def offline_token_callback(
     keycloak: KeycloakDep,
@@ -98,7 +98,7 @@ async def offline_token_callback(
     status_code=status.HTTP_200_OK,
     summary="Request offline token consent",
     description="Initiates the offline token consent flow by generating a Keycloak authorization url.",
-    responses={422: {"model": ValidationErrorResponse}},
+    responses={422: {"model": ValidationErrorResult}},
 )
 async def request_offline_token_consent(
     validated_token: ValidatedTokenDep,

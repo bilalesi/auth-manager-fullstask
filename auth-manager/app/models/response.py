@@ -31,13 +31,13 @@ class OfflineConsentResult(BaseModel):
     message: str = Field(..., description="Informational message for the user")
 
 
-class TokenValidationResponse(BaseModel):
+class TokenValidationResult(BaseModel):
     """Response model for token validation endpoint."""
 
     valid: bool = Field(default=True, description="Whether the token is valid and active")
 
 
-class OfflineTokenRevocationResponse(BaseModel):
+class OfflineTokenRevocationResult(BaseModel):
     """Response model for offline token revocation endpoint."""
 
     message: str = Field(..., description="Success message")
@@ -49,14 +49,14 @@ class OfflineTokenRevocationResponse(BaseModel):
     )
 
 
-class ValidationErrorResponse(BaseModel):
+class ValidationErrorResult(BaseModel):
     error: str
     code: str
     reason: str
     details: dict[str, str]
 
 
-class VersionResponse(BaseModel):
+class VersionResult(BaseModel):
     app_name: str | None
     app_version: str | None
     database_version: str | None
