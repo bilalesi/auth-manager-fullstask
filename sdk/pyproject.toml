@@ -1,0 +1,86 @@
+[project]
+name = "authmanagersdk"
+dynamic = ["version"]
+description = "Python SDK for the Auth Manager API."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    {name = "Open Brain Institute", email = "info@openbraininstitute.org"}
+]
+maintainers = [
+    {name = "Open Brain Institute", email = "info@openbraininstitute.org"}
+]
+keywords = ["auth", "sdk", "api", "authentication", "manager"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.28.1",
+    "pydantic>=2.12.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/openbraininstitute/auth-manager"
+Documentation = "https://github.com/openbraininstitute/auth-manager/tree/main/auth-manager#readme"
+Repository = "https://github.com/openbraininstitute/auth-manager"
+Issues = "https://github.com/openbraininstitute/auth-manager/issues"
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+tag-pattern = "^sdk/(?P<version>.*)"
+raw-options = { root = ".." }
+
+[tool.hatch.build.hooks.vcs]
+version-file = "authmanagersdk/_version.py"
+
+[tool.uv.build-backend]
+module-root = "."
+
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.20.0",
+    "ruff>=0.3.0",
+    "ty>=0.0.1a27",
+    "datamodel-code-generator>=0.26.0",
+]
+
+[tool.ruff]
+line-length = 80
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "UP", # pyupgrade
+]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["authmanagersdk"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --strict-markers"
+testpaths = [
+    "tests",
+]
+asyncio_mode = "auto"
